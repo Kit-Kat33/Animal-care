@@ -3,6 +3,7 @@
 #define ANIMAL_H
 
 #include<string>
+#include <SFML/Graphics.hpp> 
 
 class Animal {
 
@@ -20,10 +21,12 @@ public:
 	Animal(const std::string& Name, const std::string& foodName,const std::string& toyName,int Hunger, int Boredom);
 
 	//methodes
-	void Animal_Name(const std::string& Name);
-	void Favorite_Food(const std::string& foodName);
-	void Favorite_toy(const std::string& toyName);
+	std::string getAnimal_Name()const;
+	std::string getFavorite_Food()const;
+	std::string getFavorite_toy()const;
 
+
+	virtual sf::Sprite Animal_Display(const std::string& fileName) = 0;
 	virtual int HungerBar();
 	virtual int BoredomBar();
 
