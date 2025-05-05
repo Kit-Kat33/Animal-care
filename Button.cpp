@@ -1,13 +1,13 @@
-#include "button.h"
+#include "Button.h"
 #define IDLE 0
 #define PRESSED 1
 #define HOVER 2
 
-Button::Button(int buttonPosX,int buttonPosY) {
+Button::Button(int buttonPosX, int buttonPosY) {
 
 
-	this->_buttonTex.loadFromFile("textures/arrow.png");
-	this->_hoverTex.loadFromFile("textures/arrowhover.PNG");
+	this->_buttonTex.loadFromFile("arrow.png");
+	this->_hoverTex.loadFromFile("arrowhover.png");
 	this->_shape.setTexture(this->_buttonTex);
 
 	this->_buttonPosX = buttonPosX;
@@ -50,6 +50,16 @@ void Button::update(const sf::RenderWindow& window) {
 
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
 			this->_buttonState = PRESSED;
+			
+
+			
+		}
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Right)) {
+		
+			this->_shape.setPosition(mousePos.x - 100, mousePos.y - 100);//center of the image 
+			
+
+
 		}
 	}
 	else
@@ -57,7 +67,7 @@ void Button::update(const sf::RenderWindow& window) {
 		this->_shape.setTexture(this->_buttonTex);
 		this->_buttonState = IDLE;
 	}
-}	 
+}
 
 void Button::render(sf::RenderTarget& target) {
 	target.draw(this->_shape);
