@@ -1,0 +1,89 @@
+#include <SFML/Audio.hpp>
+#include <Windows.h>
+#include "Button.h"
+
+#define SPLASH_SCREEN 0
+#define HELP_MENU 1
+#define GAME_START 2
+
+int main() {
+    sf::RenderWindow window(sf::VideoMode(1920,1200), "Interactive Button");
+    int currentScreen = SPLASH_SCREEN;
+
+    sf::Texture sb;
+    if (!sb.loadFromFile("splash_screen.jpg"))
+        return EXIT_FAILURE;
+    sf::Sprite sprite_b(sb);
+
+    Button startBut(650,600, "startbutton.jpg", "startbuttonHover.jpg", false);
+    Button helpBut(1600, 400, "helpButton.png", "helpButton.png", false);
+   
+    // Button text (optional)
+
+   /*
+    sf::Font font;
+    if (!font.loadFromFile("DMSerifText-Italic.ttf")) { // Replace "arial.ttf" with your font file
+        std::cerr << "Error loading font!" << std::endl;
+    }
+
+    // Load a music to play
+    sf::Music music;
+    if (!music.openFromFile("Background_music.ogg"))
+        return EXIT_FAILURE;
+    // Play the music
+    music.play();
+    // Start the game loop*/
+
+    while (window.isOpen()) {
+
+
+
+
+        // Event handling
+        sf::Event event;
+       
+        
+        while (window.pollEvent(event)) {
+
+            if (event.type == sf::Event::Closed)
+                window.close();
+
+            
+            }
+
+       
+
+        if (!startBut.isPressed() && currentScreen ==SPLASH_SCREEN)
+        {
+            window.clear();
+            window.draw(sprite_b);
+
+
+            startBut.render(window);
+
+            startBut.update(window);
+
+            helpBut.render(window);
+            helpBut.update(window);
+
+            window.display();
+            
+         
+        }
+        else if (helpBut.isPressed())
+        {
+            currentScreen = HELP_MENU;
+        }
+        else if (startBut.isPressed() && currentScreen == SPLASH_SCREEN)
+        {
+            currentScreen = GAME_START;//goes to the options/ guide if pressed option key
+        }
+
+        
+
+    }
+    /**/
+   
+}
+
+
