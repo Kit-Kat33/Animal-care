@@ -1,5 +1,7 @@
-#include <iostream>
+ #include <iostream>
 #include "Animal.h"
+
+#define ANIMALSCREEN 4
 
 using namespace std;
 
@@ -29,6 +31,20 @@ string Animal::getFavorite_Food()const {
 string Animal::getFavorite_toy()const {
 	return _toyName;
 }
+
+
+void Animal::Animal_Display(sf::RenderWindow& window) {
+
+	sf::Sprite imageLoader(_imageAnimal);
+
+	if (_AnimalScreen) {
+		window.draw(imageLoader);
+	}
+
+}
+
+
+
 
 int Animal::HungerBar() {
 	
