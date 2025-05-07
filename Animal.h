@@ -14,6 +14,8 @@ protected:
 	std::string _toyName;
 	int _Hunger;
 	int _Boredom;
+	int _AnimalScreen;
+	sf::Texture _imageAnimal;
 
 public:
 	//constructor
@@ -25,11 +27,14 @@ public:
 	std::string getFavorite_Food()const;
 	std::string getFavorite_toy()const;
 
+	void Animal_Display(sf::RenderWindow& window);
 
-	virtual sf::Sprite Animal_Display(const std::string& fileName) = 0;
+	bool getWindow()const;
+
 	virtual int HungerBar();
 	virtual int BoredomBar();
 
+	virtual void set_NbScreen() = 0;
 };
 
 
