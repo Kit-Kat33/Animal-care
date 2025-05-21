@@ -8,28 +8,30 @@
 #include <stack>
 #include <SFML/Graphics.hpp>
 
-class AnimalChain: public Pointer {
+class AnimalChain : public Pointer {
 
 private:
 
 	Pointer* _newPointer;
 	Pointer* _pointerTemp;
 	Pointer* _pointerFirst;
-	
+
 	std::stack<int> _animals;
 
 	int _randomValue;
 
-	void _AnimalList();
+	
 
 public:
 	AnimalChain();
 
+	void _AnimalList();
+	
 	//~AnimalChain();
 
-	int getArandom()const;
+	
 
-	void Random_Animal(sf::RenderWindow& window);
+	int Random_Animal();
 
 };
 
