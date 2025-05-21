@@ -16,7 +16,7 @@ AnimalChain::AnimalChain() {
 }
 
 
-void  AnimalChain::_AnimalList() {
+void  AnimalChain::AnimalList() {
 
 	int value;
 	for (value = 1; value < 5; value++) {
