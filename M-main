@@ -1,38 +1,125 @@
 #include <SFML/Audio.hpp>
 #include <Windows.h>
-#include "Button.h"
+#include <queue>
+#include <memory>
 
+#include "Button.h"
+#include "Animal.h"
+#include "AnimalChain.h"
+#include "Dog.h"
+#include "Giraffe.h"
+#include "Monkey.h"
+#include "Penda.h"
+#include "StorageRoom.h"
+
+///////////////////////////////////////////
+//Useful defines for simpler to read code//
+///////////////////////////////////////////
+#
 #define SPLASH_SCREEN 0
+
 #define HELP_MENU 1
-#define GAME_START 2
+
+#define EXIT_SCREEN 2
+
+#define GAME_START 3
 
 int main() {
-    sf::RenderWindow window(sf::VideoMode(1920,1200), "Interactive Button");
-    int currentScreen = SPLASH_SCREEN;
+    sf::RenderWindow window(sf::VideoMode(1920, 1200), "Interactive Button");//Create the windo of the game
 
+    int currentScreen = SPLASH_SCREEN;//Keeping track of which screen we are at
+    int oldScreen = SPLASH_SCREEN;//Remembers the last screen you were at for Exit menu and Help menu
+
+
+    bool ExitScreen = true;
+    bool FPSchecker = true;//Easy fix to force only 1 go into a statement 
+
+   
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //Initializing all the buttons,draggable objects, animal and storage house stuff here//
+    ///////////////////////////////////////////////////////////////////////////////////////
+
+    Button startBut(750, 600, "Buttons/startbutton.png", "Buttons/startbuttonHover.png", false);
+
+
+    Button helpBut(1750, 50, "Buttons/helpButton.png", "Buttons/helpButton.png", false);
+
+    
+    Button helpBoxExitButton(1480, 430, "Buttons/helpBoxExitButton.png", "Buttons/helpBoxExitButtonHover.png", false);
+
+
+
+    Button yesExitButton(650, 475, "Buttons/yesButton.jpg", "Buttons/yesButtonHover.jpg", false);
+
+    Button noExitButton(1000, 475, "Buttons/noButton.jpg", "Buttons/noButtonHover.jpg", false);
+
+    ///////////////////////////////////////////////////////////////////////////////
+    //Initializing all textures and big sprites here:: Backgrounds and Menus here//
+    ///////////////////////////////////////////////////////////////////////////////
+   
     sf::Texture sb;
-    if (!sb.loadFromFile("splash_screen.jpg"))
+
+    if (!sb.loadFromFile("Backgrounds/splash_screen.png"))
         return EXIT_FAILURE;
     sf::Sprite sprite_b(sb);
 
-    Button startBut(650,600, "startbutton.jpg", "startbuttonHover.jpg", false);
-    Button helpBut(1600, 400, "helpButton.png", "helpButton.png", false);
+
+
+    sf::Texture HelpBoxTex;
+
+    if (!HelpBoxTex.loadFromFile("Backgrounds/helpBox.png"))
+        return EXIT_FAILURE;
+    sf::Sprite HelpBoxspr(HelpBoxTex);
+
+    HelpBoxspr.setPosition(250, 50);
+
+
+    sf::Texture exitBoxTex;
+    if (!exitBoxTex.loadFromFile("Backgrounds/exitScreen.png"))
+        return EXIT_FAILURE;
+    sf::Sprite exitBoxSpr(exitBoxTex);
+    exitBoxSpr.setPosition(600, 250);
+
+    ////////////////////
+    //Creating Animals//
+    ////////////////////
+    AnimalChain list;
+
+    list._AnimalList();
+    
+
+    std::queue<std::unique_ptr<Animal>> myQueue;
+
+    myQueue.push(std::make_unique<Dog>());
+    myQueue.push(std::make_unique<Giraffe>());
+    myQueue.push(std::make_unique<Penda>());
+    myQueue.push(std::make_unique<Monkey>());
    
-    // Button text (optional)
 
-   /*
-    sf::Font font;
-    if (!font.loadFromFile("DMSerifText-Italic.ttf")) { // Replace "arial.ttf" with your font file
-        std::cerr << "Error loading font!" << std::endl;
+    for (int i = 0; i < list.Random_Animal()-1; i++)
+    {
+        myQueue.pop();
+       
     }
+    /////////////////////////
+   //Initializing the music//
+   //////////////////////////
 
-    // Load a music to play
     sf::Music music;
-    if (!music.openFromFile("Background_music.ogg"))
+
+    if (!music.openFromFile("Background_Music.ogg"))
         return EXIT_FAILURE;
     // Play the music
     music.play();
-    // Start the game loop*/
+    music.setLoop(true);
+
+
+
+
+
+    /////////////////////////////////
+   //Start the game loop right here//
+   //////////////////////////////////
 
     while (window.isOpen()) {
 
@@ -41,49 +128,133 @@ int main() {
 
         // Event handling
         sf::Event event;
-       
-        
+
+
         while (window.pollEvent(event)) {
 
             if (event.type == sf::Event::Closed)
                 window.close();
 
             
-            }
+        }
 
-       
 
-        if (!startBut.isPressed() && currentScreen ==SPLASH_SCREEN)
+
+
+        window.clear();
+
+
+        if (currentScreen == SPLASH_SCREEN || oldScreen==SPLASH_SCREEN)
         {
-            window.clear();
+           
             window.draw(sprite_b);
 
+            if (currentScreen!=HELP_MENU) {
+                startBut.render(window);
 
-            startBut.render(window);
-
-            startBut.update(window);
-
+                startBut.update(window);
+            }
             helpBut.render(window);
             helpBut.update(window);
 
-            window.display();
+           
+
+
+        } 
+        //////////////////////////////
+        //All button pressed checks //
+        //////////////////////////////
+            if (startBut.isPressed())
+            {
+
+            currentScreen = GAME_START;//actual game screens with animals
+            oldScreen = GAME_START;
+
+            }
+
+
+            if (helpBut.isPressed())
+            {
+                if (FPSchecker) {//used to only take the values once
+                    oldScreen = currentScreen;
+                    currentScreen = HELP_MENU;
+                }
+                FPSchecker = false;
+            }
             
-         
-        }
-        else if (helpBut.isPressed())
-        {
-            currentScreen = HELP_MENU;
-        }
-        else if (startBut.isPressed() && currentScreen == SPLASH_SCREEN)
-        {
-            currentScreen = GAME_START;//goes to the options/ guide if pressed option key
-        }
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {//Exit menu
+
+
+
+                if (FPSchecker) {//used to only take the values once
+                    oldScreen = currentScreen;
+                    currentScreen = EXIT_SCREEN;
+                }
+                FPSchecker = false;
+            }
+
+
+
+                    if (currentScreen == HELP_MENU)//cout the help menu ontop of current screen
+                    {
+            
+
+
+                        window.draw(HelpBoxspr);
+
+                        helpBut.render(window);
+
+                        helpBoxExitButton.render(window);
+
+                        helpBut.update(window);
+                        helpBoxExitButton.update(window);
+
+
+                        if (helpBoxExitButton.isPressed())//exit out of help menu
+                        {
+
+                            currentScreen = oldScreen;
+                            FPSchecker = true;
+                        }
+                       
+
+                    }
+                    
+
+                    if (currentScreen == EXIT_SCREEN) {//Displays the Exit menu and the options
+                        
+                        music.pause();
+                       
+                        window.draw(exitBoxSpr);
+
+                        yesExitButton.render(window);
+                        yesExitButton.update(window);
+
+                        noExitButton.render(window);
+                        noExitButton.update(window);
+                        
+                        if (noExitButton.isPressed()) {
+                            currentScreen = oldScreen;
+                            FPSchecker = true;
+                            music.play();
+                        }
+                        else if (yesExitButton.isPressed()) {
+                            window.close();
+                        }
+
+                    }
+
+                    if (currentScreen == GAME_START) {
+                        
+                       
+                        myQueue.front()->animal_screen(window);
+                    }
 
         
-
+                   
+        window.display();//display the game
     }
-    /**/
    
+    
 }
-
 
