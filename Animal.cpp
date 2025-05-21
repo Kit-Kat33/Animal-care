@@ -1,4 +1,4 @@
- #include <iostream>
+#include <iostream>
 #include "Animal.h"
 
 #define ANIMALSCREEN 4
@@ -33,11 +33,29 @@ string Animal::getFavorite_toy()const {
 }
 
 
-void Animal::Animal_Display(sf::RenderWindow& window) {
+void Animal::setAnimal_Background(const std::string& bgfile) {
+	this->_imageBackground.loadFromFile(bgfile);
+}
+
+void Animal::Background_Draw(sf::RenderWindow& window) {
+
+	sf::Sprite Loader(_imageBackground);
+
+	if (GAME_START) {
+		window.draw(Loader);
+	}
+}
+
+void Animal::setAnimal_File(const string& filename) {
+
+	this->_imageAnimal.loadFromFile(filename);
+}
+
+void Animal::Animal_Draw(sf::RenderWindow& window) {
 
 	sf::Sprite imageLoader(_imageAnimal);
 
-	if (_AnimalScreen) {
+	if (GAME_START) {
 		window.draw(imageLoader);
 	}
 
