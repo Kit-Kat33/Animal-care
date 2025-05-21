@@ -1,0 +1,69 @@
+#include <SFML/Graphics.hpp>
+#include <iostream>
+#include <Windows.h>
+
+#include "Animal.h"
+#include "Dog.h"
+#include "Monkey.h"
+#include "Penda.h"
+#include "Giraffe.h"
+#include "AnimalChain.h"
+
+#define SPLASH_SCREEN 0
+#define HELP_MENU 1
+#define GAME_START 2
+
+using namespace std;
+
+int main() {
+    sf::RenderWindow window(sf::VideoMode(1920, 1200), "Animal care");
+
+
+    Dog dog;
+    Giraffe giraffe;
+    Penda penda;
+    Monkey monkey;
+
+    AnimalChain list;
+
+    cout << list.getArandom();
+
+    while (window.isOpen()) {
+        // Event handling
+        sf::Event event;
+        while (window.pollEvent(event)) {
+
+            if (event.type == sf::Event::Closed)
+                window.close();
+
+            if (event.type == sf::Event::MouseButtonPressed) {
+
+                if (event.mouseButton.button == sf::Mouse::Left) {
+
+                    // Check if the click was inside the button
+                    sf::Vector2i mousePosition = sf::Mouse::getPosition(window);
+
+                   /* if (image_loader.getGlobalBounds().contains(sf::Vector2f(mousePosition))) {
+
+
+                        pic.setAnimal_File("animal/happy_dog.jpg");
+                        pic.Animal_Draw(window);
+                        window.display();
+                        std::cout << "Button Clicked!" << std::endl;
+                        Sleep(500);
+                        // Add your button action here (e.g., change game state, etc.)
+                    }*/
+                }
+            }
+        }
+
+
+     window.clear();
+    // giraffe.animal_screen(window);
+     list.Random_Animal(window);
+     window.display();
+
+     
+    }
+    return 0;
+}
