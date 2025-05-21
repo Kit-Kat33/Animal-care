@@ -13,13 +13,12 @@ class StorageRoom
 
 private:
 
-	
-	std::vector<std::string> _storageLine;
 	std::vector<std::vector<std::string>> _storageBox;
 
 public:
 
-	void getStoragebox(const std::string& filename)const;
+	std::vector<std::string> getStoragebox(const std::string& filename)const;
+
 
 };
 
