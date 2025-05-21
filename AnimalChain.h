@@ -25,7 +25,7 @@ private:
 public:
 	AnimalChain();
 
-	void _AnimalList();
+	void AnimalList();
 	
 	//~AnimalChain();
 
