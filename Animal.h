@@ -1,6 +1,7 @@
 #ifndef ANIMAL_H
 
 #define ANIMAL_H
+#define GAME_START 2
 
 #include<string>
 #include <SFML/Graphics.hpp> 
@@ -16,6 +17,7 @@ protected:
 	int _Boredom;
 	int _AnimalScreen;
 	sf::Texture _imageAnimal;
+	sf::Texture _imageBackground;
 
 public:
 	//constructor
@@ -27,14 +29,18 @@ public:
 	std::string getFavorite_Food()const;
 	std::string getFavorite_toy()const;
 
-	void Animal_Display(sf::RenderWindow& window);
+	//display parameters
+	void setAnimal_Background(const std::string& bgfile);
+	void Background_Draw(sf::RenderWindow& window);
+	void setAnimal_File(const std::string& filename);
+	void Animal_Draw(sf::RenderWindow& window);
 
-	bool getWindow()const;
 
 	virtual int HungerBar();
 	virtual int BoredomBar();
 
-	virtual void set_NbScreen() = 0;
+	virtual void animal_screen(sf::RenderWindow& window) = 0;
+	
 };
 
 
