@@ -2,7 +2,7 @@
 
 void Giraffe:: animal_screen(sf::RenderWindow& window) {
 
-	setAnimal_Background("backgrounds/giraffe_bg.png");
+	setAnimal_Background("backgrounds/giraffe_bg.jpg");
 	Background_Draw(window);
 	setAnimal_File(_animalfile);
 	Animal_Draw(window);
