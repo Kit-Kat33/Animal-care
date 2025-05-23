@@ -64,29 +64,35 @@ void Animal::Animal_Draw(sf::RenderWindow& window) {
 
 
 
-int Animal::HungerBar() {
-	
-	bool isHungry;
+int Animal::HungerBar(sf::Clock& clock, std::string favoritefood) {
 
-	if (_Hunger == 10) {
-		isHungry = true;
+	if (clock.getElapsedTime() >= sf::seconds(12) && this->_Hunger < 7 && this->_Hunger>0) {
+		this->_Hunger--;
+		clock.restart();
 	}
-	else
-		isHungry = false;
-
-	return isHungry;
-	
+	return this->_Hunger;
 }
 
-int Animal::BoredomBar() {
-
-	bool isBored;
-
-	if (_Boredom == 10) {
-		isBored = true;
+int Animal::BoredomBar(sf::Clock& clock,std::string favoritetoy) {
+	
+	
+	
+	if (clock.getElapsedTime() >= sf::seconds(5)&& this->_Boredom<7 && this->_Boredom>0) {
+		this->_Boredom--;
+		clock.restart();
 	}
-	else
-		isBored = false;
+		//passed 2 minutes, change display file of the bar
+	
+	
 
-	return isBored;
+	//if favorite food given,change display file of the bar
+
+	//if other food is given,dog becomes sad dog
+
+
+	
+	
+	return this->_Boredom;
+	
+	
 }
