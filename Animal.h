@@ -16,6 +16,8 @@ protected:
 	int _Hunger;
 	int _Boredom;
 	int _AnimalScreen;
+
+	std::string _animalfile;
 	sf::Texture _imageAnimal;
 	sf::Texture _imageBackground;
 
@@ -35,10 +37,19 @@ public:
 	void setAnimal_File(const std::string& filename);
 	void Animal_Draw(sf::RenderWindow& window);
 
+	//animal emotions
+
+	
+
+	//clock,elispedTime()>=sf::Seconds(10)
+
 
 	virtual int HungerBar();
 	virtual int BoredomBar();
 
+	virtual void Animal_Default(sf::RenderWindow& window) = 0;
+	virtual void Animal_Sad(sf::RenderWindow& window) = 0;
+	virtual void Animal_Happy(sf::RenderWindow& window) = 0;
 	virtual void animal_screen(sf::RenderWindow& window) = 0;
 	
 };
