@@ -12,6 +12,12 @@ public:
 
 	void animal_screen(sf::RenderWindow& window);
 
+	void Animal_Sad(sf::RenderWindow& window);
+
+	void Animal_Default(sf::RenderWindow& window);
+
+	void Animal_Happy(sf::RenderWindow& window);
+
 };
 
 
