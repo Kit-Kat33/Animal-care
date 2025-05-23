@@ -53,6 +53,17 @@ int main() {
 
     Button storageRoomArrow(1700, 450, "Buttons/arrow.png", "Buttons/arrowHover.png", false);
 
+   ----->>>>> Button backButton(100, 900, "Buttons/backButton.png", "Buttons/backButtonhover.png", false);
+              backButton.render(window);
+  backButton.update(window);
+
+  if (backButton.isPressed())//exit out of help menu
+  {
+      currentScreen = oldScreen;
+      FPSchecker = true;
+  }
+
+
 
     Button yesExitButton(650, 475, "Buttons/yesButton.jpg", "Buttons/yesButtonHover.jpg", false);
 
