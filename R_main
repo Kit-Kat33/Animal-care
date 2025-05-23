@@ -1,69 +1,328 @@
-#include <SFML/Graphics.hpp>
-#include <iostream>
+#include <SFML/Audio.hpp>
 #include <Windows.h>
+#include <queue>
+#include <memory>
 
+#include "Button.h"
 #include "Animal.h"
+#include "AnimalChain.h"
 #include "Dog.h"
+#include "Giraffe.h"
 #include "Monkey.h"
 #include "Penda.h"
-#include "Giraffe.h"
-#include "AnimalChain.h"
+#include "StorageRoom.h"
 
-#define SPLASH_SCREEN 0
-#define HELP_MENU 1
-#define GAME_START 2
 
 using namespace std;
+///////////////////////////////////////////
+//Useful defines for simpler to read code//
+///////////////////////////////////////////
+#
+#define SPLASH_SCREEN 0
+
+#define HELP_MENU 1
+
+#define EXIT_SCREEN 2
+
+#define GAME_START 3
+
+#define STORAGE_ROOM 4
 
 int main() {
-    sf::RenderWindow window(sf::VideoMode(1920, 1200), "Animal care");
+    sf::RenderWindow window(sf::VideoMode(1920, 1200), "Animal Care");//Create the windo of the game
+
+    int currentScreen = SPLASH_SCREEN;//Keeping track of which screen we are at
+    int oldScreen = SPLASH_SCREEN;//Remembers the last screen you were at for Exit menu and Help menu
 
 
-    Dog dog;
-    Giraffe giraffe;
-    Penda penda;
-    Monkey monkey;
+    bool ExitScreen = true;
+    bool FPSchecker = true;//Easy fix to force only 1 go into a statement 
 
+
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //Initializing all the buttons,draggable objects, animal and storage house stuff here//
+    ///////////////////////////////////////////////////////////////////////////////////////
+
+    Button startBut(750, 600, "Buttons/startbutton.png", "Buttons/startbuttonHover.png", false);
+
+
+    Button helpBut(1750, 50, "Buttons/helpButton.png", "Buttons/helpButton.png", false);
+
+
+    Button helpBoxExitButton(1480, 430, "Buttons/helpBoxExitButton.png", "Buttons/helpBoxExitButtonHover.png", false);
+
+    Button storageRoomArrow(1700, 450, "Buttons/arrow.png", "Buttons/arrowHover.png", false);
+
+
+    Button yesExitButton(650, 475, "Buttons/yesButton.jpg", "Buttons/yesButtonHover.jpg", false);
+
+    Button noExitButton(1000, 475, "Buttons/noButton.jpg", "Buttons/noButtonHover.jpg", false);
+
+    ///////////////////////////////////////////////////////////////////////////////
+    //Initializing all textures and big sprites here:: Backgrounds and Menus here//
+    ///////////////////////////////////////////////////////////////////////////////
+
+    sf::Texture SplashScreenTex;
+
+    if (!SplashScreenTex.loadFromFile("Backgrounds/splash_screen.png"))
+        return EXIT_FAILURE;
+    sf::Sprite sprite_b(SplashScreenTex);
+
+
+
+    sf::Texture HelpBoxTex;
+
+    if (!HelpBoxTex.loadFromFile("Backgrounds/helpBox.png"))
+        return EXIT_FAILURE;
+    sf::Sprite HelpBoxspr(HelpBoxTex);
+
+    HelpBoxspr.setPosition(350, -135);
+
+
+    sf::Texture exitBoxTex;
+    if (!exitBoxTex.loadFromFile("Backgrounds/exitScreen.png"))
+        return EXIT_FAILURE;
+    sf::Sprite exitBoxSpr(exitBoxTex);
+    exitBoxSpr.setPosition(600, 250);
+
+    sf::Texture StorageRoomTex;
+    if (!StorageRoomTex.loadFromFile("Backgrounds/StorageRoom.png"))
+        return EXIT_FAILURE;
+    sf::Sprite StorageRoomStr(StorageRoomTex);
+    //////////////////////////////////
+    //Using fonts for the game title//
+    //////////////////////////////////
+    sf::Font tsuchimo;
+    if (!tsuchimo.loadFromFile("fonts/Tsuchigumo.otf"))
+        return EXIT_FAILURE;
+
+    sf::Text TitleScreen;
+    TitleScreen.setFont(tsuchimo);
+    TitleScreen.setCharacterSize(150);
+    TitleScreen.setString("Animal Care!");
+    TitleScreen.setFillColor(sf::Color::Yellow);
+    TitleScreen.setPosition(580, 150);
+
+    sf::Text arrowStorage;
+    arrowStorage.setFont(tsuchimo);
+    arrowStorage.setCharacterSize(20);
+    arrowStorage.setString("Storage Room");
+    arrowStorage.setFillColor(sf::Color::Black);
+    arrowStorage.setPosition(1740, 545);
+
+    /////////////////////////
+    //Creating Animal queue//
+    ////////////////////////
     AnimalChain list;
 
-    cout << list.getArandom();
+    list.AnimalList();
+
+    std::queue<std::unique_ptr<Animal>> animalQueue;
+
+    animalQueue.push(std::make_unique<Dog>());
+    animalQueue.push(std::make_unique<Giraffe>());
+    animalQueue.push(std::make_unique<Penda>());
+    animalQueue.push(std::make_unique<Monkey>());
+
+
+    for (int i = 0; i < list.Random_Animal() - 1; i++)
+    {
+        
+        animalQueue.pop();
+
+    }
+    /////////////////////////
+   //Initializing the music//
+   //////////////////////////
+
+    sf::Music music;
+
+    if (!music.openFromFile("Background_Music.ogg"))
+        return EXIT_FAILURE;
+    // Play the music
+    music.play();
+    music.setLoop(true);
+
+    /////////////////////////////////////////////////////////
+    //Initiating self made timer for the boredom and hunger//
+    /////////////////////////////////////////////////////////
+
+
+    sf::Clock clock;
+
+    sf::Text timeText;
+    timeText.setFont(tsuchimo);
+    timeText.setCharacterSize(30);
+    timeText.setFillColor(sf::Color::White);
+    timeText.setString("0.0");
+    timeText.setPosition(20, 20);
+
+    /////////////////////////////////
+   //Start the game loop right here//
+   //////////////////////////////////
 
     while (window.isOpen()) {
+
         // Event handling
         sf::Event event;
+
+
         while (window.pollEvent(event)) {
 
             if (event.type == sf::Event::Closed)
                 window.close();
 
-            if (event.type == sf::Event::MouseButtonPressed) {
+        }
 
-                if (event.mouseButton.button == sf::Mouse::Left) {
-
-                    // Check if the click was inside the button
-                    sf::Vector2i mousePosition = sf::Mouse::getPosition(window);
-
-                   /* if (image_loader.getGlobalBounds().contains(sf::Vector2f(mousePosition))) {
+        window.clear();
 
 
-                        pic.setAnimal_File("animal/happy_dog.jpg");
-                        pic.Animal_Draw(window);
-                        window.display();
-                        std::cout << "Button Clicked!" << std::endl;
-                        Sleep(500);
-                        // Add your button action here (e.g., change game state, etc.)
-                    }*/
-                }
+
+        if (currentScreen == SPLASH_SCREEN || oldScreen == SPLASH_SCREEN)
+        {
+
+            window.draw(sprite_b);
+
+            window.draw(TitleScreen);
+
+            if (currentScreen != HELP_MENU) {
+                startBut.render(window);
+
+                startBut.update(window);
             }
+            helpBut.render(window);
+            helpBut.update(window);
+
+
         }
 
 
-     window.clear();
-    // giraffe.animal_screen(window);
-     list.Random_Animal(window);
-     window.display();
+        if (currentScreen == GAME_START || oldScreen == GAME_START) {
 
-     
+            animalQueue.front()->Animal_Default(window);
+            //animalQueue.front()->animal_screen(window);
+
+
+            sf::Time elapsedTime = clock.getElapsedTime();
+            float seconds = elapsedTime.asSeconds();
+
+            // Update the text
+            timeText.setString(std::to_string(seconds));
+            window.draw(timeText);
+
+            //animalQueue.front()->BoredomBar(clock);
+
+            if (clock.getElapsedTime() >= sf::seconds(1)) {
+                animalQueue.front()->Animal_Happy(window);
+
+            }
+
+            helpBut.render(window);
+            helpBut.update(window);
+
+            if (currentScreen != HELP_MENU) {
+
+                storageRoomArrow.render(window);
+                storageRoomArrow.update(window);
+                window.draw(arrowStorage);
+            }
+
+
+
+        }
+
+        if (currentScreen == HELP_MENU)//cout the help menu ontop of current screen
+        {
+
+
+            window.draw(HelpBoxspr);
+
+            helpBut.render(window);
+
+            helpBoxExitButton.render(window);
+
+            helpBut.update(window);
+            helpBoxExitButton.update(window);
+
+
+            if (helpBoxExitButton.isPressed())//exit out of help menu
+            {
+
+                currentScreen = oldScreen;
+                FPSchecker = true;
+            }
+
+
+        }
+
+        if (currentScreen == EXIT_SCREEN) {//Displays the Exit menu and the options
+
+
+
+            window.draw(exitBoxSpr);
+
+            yesExitButton.render(window);
+            yesExitButton.update(window);
+
+            noExitButton.render(window);
+            noExitButton.update(window);
+
+            if (noExitButton.isPressed()) {
+                currentScreen = oldScreen;
+                FPSchecker = true;
+
+            }
+            else if (yesExitButton.isPressed()) {
+                window.close();
+            }
+
+        }
+
+        if (currentScreen == STORAGE_ROOM) {
+            window.draw(StorageRoomStr);
+
+        }
+        //////////////////////////////
+        //All button pressed checks //
+        //////////////////////////////
+
+        if (startBut.isPressed())
+        {
+
+            currentScreen = GAME_START;//actual game screens with animals
+            oldScreen = SPLASH_SCREEN;
+            clock.restart();
+        }
+
+
+        else if (helpBut.isPressed())
+        {
+            if (FPSchecker) {//used to only take the values once
+                oldScreen = currentScreen;
+                currentScreen = HELP_MENU;
+
+            }
+            FPSchecker = false;
+        }
+
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {//Exit menu
+
+
+
+            if (FPSchecker) {//used to only take the values once
+                oldScreen = currentScreen;
+                currentScreen = EXIT_SCREEN;
+
+            }
+            FPSchecker = false;
+        }
+        else if (storageRoomArrow.isPressed()) {
+            currentScreen = STORAGE_ROOM;
+            oldScreen = GAME_START;
+        }
+
+        window.display();//display the game
     }
-    return 0;
+
+
 }
