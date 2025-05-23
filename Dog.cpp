@@ -21,14 +21,30 @@ void Dog::set_DogFavoriteToy(const std::string& toy) {
 	_toyName = toy;
 }
 
+
+void Dog::Animal_Default(sf::RenderWindow& window) {
+
+	setAnimal_File("animal/doggo.png");
+	animal_screen(window);
+}
+
+void Dog::Animal_Sad(sf::RenderWindow& window) {
+
+	setAnimal_File("animal/saddoggo.png");
+	animal_screen(window);
+}
+
+void Dog::Animal_Happy(sf::RenderWindow& window){
+
+	setAnimal_File("animal/happydoggo.png");
+	animal_screen(window);
+}
+
 void Dog::animal_screen(sf::RenderWindow& window) {
 
-	Dog dog;
-
-	dog.setAnimal_Background("backgrounds/dog_bg.png");
-	dog.Background_Draw(window);
-	dog.setAnimal_File("animal/dog.jpg");
-	dog.Animal_Draw(window);
-
+	setAnimal_Background("backgrounds/dog_bg.png");
+	Background_Draw(window);
+	setAnimal_File(_animalfile);
+	Animal_Draw(window);
 
 }
