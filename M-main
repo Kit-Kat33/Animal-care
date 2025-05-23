@@ -2,7 +2,7 @@
 #include <Windows.h>
 #include <queue>
 #include <memory>
-
+#include <sstream>
 #include "Button.h"
 #include "Animal.h"
 #include "AnimalChain.h"
@@ -32,11 +32,17 @@ int main() {
     int currentScreen = SPLASH_SCREEN;//Keeping track of which screen we are at
     int oldScreen = SPLASH_SCREEN;//Remembers the last screen you were at for Exit menu and Help menu
 
-
+    int currentBoredomBar = 3;
+    int oldBoredomBar = 3;
     bool ExitScreen = true;
     bool FPSchecker = true;//Easy fix to force only 1 go into a statement 
 
-   
+    std::string favoritetoy;                                                        SKIBIDISKBIIDSDIAJWIODUHAWIUYDGWAIUDHAWD
+    std::string favoritefood;
+    std::stringstream boredombarfile;
+    std::stringstream favoriteToyPutter;
+    std::stringstream favoriteFoodPutter;
+
     ///////////////////////////////////////////////////////////////////////////////////////
     //Initializing all the buttons,draggable objects, animal and storage house stuff here//
     ///////////////////////////////////////////////////////////////////////////////////////
@@ -51,10 +57,27 @@ int main() {
 
     Button storageRoomArrow(1700, 450, "Buttons/arrow.png", "Buttons/arrowHover.png", false);
 
+    Button backButton(100, 900, "Buttons/backButton.png", "Buttons/backButtonhover.png", false);
 
     Button yesExitButton(650, 475, "Buttons/yesButton.jpg", "Buttons/yesButtonHover.jpg", false);
 
     Button noExitButton(1000, 475, "Buttons/noButton.jpg", "Buttons/noButtonHover.jpg", false);
+
+    Button art_kit(0, 0, "animal/art_kit.png", "animal/art_kit.png", true);
+
+    Button bamboo(0, 0, "animal/bamboo.png", "animal/bamboo.png", true);
+    
+    Button banana(0, 0, "animal/banana.png", "animal/banana.png", true);
+    
+    Button meat(0, 0, "animal/meat.png", "animal/meat.png", true);
+
+    Button pear(0, 0, "animal/pear.png", "animal/pear.png", true);
+    
+    Button piano(0, 0, "animal/piano.png", "animal/piano.png", true);
+    
+    Button plushie(0, 0, "animal/plushie.png", "animal/plushie.png", true);
+    
+    Button tennis_ball(0, 0, "animal/tennis_ball.png", "animal/tennis_ball.png", true);
 
     ///////////////////////////////////////////////////////////////////////////////
     //Initializing all textures and big sprites here:: Backgrounds and Menus here//
@@ -87,6 +110,13 @@ int main() {
     if (!StorageRoomTex.loadFromFile("Backgrounds/StorageRoom.png"))
         return EXIT_FAILURE;
     sf::Sprite StorageRoomStr(StorageRoomTex);
+
+    sf::Texture boredombarTex;
+    if (!boredombarTex.loadFromFile("Buttons/Boredombar3.png"))
+        return EXIT_FAILURE;
+    sf::Sprite boredombarSpr(boredombarTex);
+    boredombarSpr.setPosition(1100, 100);
+boredombarSpr.setTexture(boredombarTex);
     //////////////////////////////////
     //Using fonts for the game title//
     //////////////////////////////////
@@ -107,6 +137,8 @@ int main() {
     arrowStorage.setString("Storage Room");
     arrowStorage.setFillColor(sf::Color::Black);
     arrowStorage.setPosition(1740, 545);
+    
+
     
     /////////////////////////
     //Creating Animal queue//
@@ -130,6 +162,11 @@ int main() {
         animalQueue.pop();
        
     }
+    
+    favoriteToyPutter << "animal/" << animalQueue.front()->getFavorite_toy() << ".png";
+    
+    favoriteFoodPutter << "animal/" << animalQueue.front()->getFavorite_Food() << ".png";
+     
     /////////////////////////
    //Initializing the music//
    //////////////////////////
@@ -208,10 +245,10 @@ int main() {
 
                    
 
-                    if (currentScreen == GAME_START || oldScreen == GAME_START) {
+                    if (currentScreen == GAME_START || oldScreen == GAME_START) { ALL OF THISHAWKER TUAHHWHAUDHAWIUDGHAIWUGDA
 
 
-                        animalQueue.front()->animal_screen(window);
+                        animalQueue.front()->Animal_Default(window);
 
                         
                         sf::Time elapsedTime = clock.getElapsedTime();
@@ -220,9 +257,36 @@ int main() {
                         // Update the text
                         timeText.setString(std::to_string(seconds));
                         window.draw(timeText);
-                        
-                        animalQueue.front()->BoredomBar(clock);
 
+                        window.draw(boredombarSpr);
+
+                        
+
+                       
+
+                        currentBoredomBar = animalQueue.front()->BoredomBar(clock,favoritetoy);
+                        
+                        if (oldBoredomBar != animalQueue.front()->BoredomBar(clock, favoritetoy)) {
+                           
+                            if (currentBoredomBar>=0||currentBoredomBar<=7)
+                            {
+                                boredombarfile << "Buttons/Boredombar";
+                                boredombarfile << currentBoredomBar;
+                                boredombarfile << ".png";
+
+                                oldBoredomBar = currentBoredomBar;
+                                boredombarTex.loadFromFile(boredombarfile.str());
+                                boredombarSpr.setTexture(boredombarTex);
+                                boredombarfile.str("");
+                                boredombarfile.clear();
+                            }
+                           
+                            
+
+                            
+                            
+                        }
+                        
                         helpBut.render(window);
                         helpBut.update(window);
 
@@ -260,9 +324,42 @@ int main() {
 
                     }
 
+                   
+
+                    if (currentScreen == STORAGE_ROOM||oldScreen==STORAGE_ROOM) {
+                        window.draw(StorageRoomStr);
+                        
+                        backButton.render(window);
+                        backButton.update(window);
+
+                        art_kit.render(window);
+                        art_kit.update(window);
+
+                        bamboo.render(window);
+                        bamboo.update(window);
+
+                        banana.render(window);
+                        banana.update(window);
+
+                        meat.render(window);
+                        meat.update(window);
+
+                        pear.render(window);
+                        pear.update(window);
+
+                        piano.render(window);
+                        piano.update(window);
+
+                        plushie.render(window);
+                        plushie.update(window);
+
+                        tennis_ball.render(window);
+                        tennis_ball.update(window);
+                    }
+
                     if (currentScreen == EXIT_SCREEN) {//Displays the Exit menu and the options
 
-                        
+
 
                         window.draw(exitBoxSpr);
 
@@ -275,17 +372,12 @@ int main() {
                         if (noExitButton.isPressed()) {
                             currentScreen = oldScreen;
                             FPSchecker = true;
-                            
+
                         }
                         else if (yesExitButton.isPressed()) {
                             window.close();
                         }
 
-                    }
-
-                    if (currentScreen == STORAGE_ROOM) {
-                        window.draw(StorageRoomStr);
-                        
                     }
            //////////////////////////////
            //All button pressed checks //
@@ -317,13 +409,16 @@ int main() {
                      if (FPSchecker) {//used to only take the values once
                          oldScreen = currentScreen;
                          currentScreen = EXIT_SCREEN;
-                         
+                        
                      }
                      FPSchecker = false;
                  }
                  else if (storageRoomArrow.isPressed()) {
                      currentScreen = STORAGE_ROOM;
                      oldScreen = GAME_START;
+                    }
+                 else if (backButton.isPressed()) {
+                        currentScreen = GAME_START;
                  }
                    
         window.display();//display the game
