@@ -44,8 +44,9 @@ public:
 	//clock,elispedTime()>=sf::Seconds(10)
 
 
-	virtual int HungerBar();
-	virtual int BoredomBar();
+	 int HungerBar(sf::Clock& clock, std::string favoritefood);
+
+int BoredomBar(sf::Clock& clock,std::string favoritetoy);
 
 	virtual void Animal_Default(sf::RenderWindow& window) = 0;
 	virtual void Animal_Sad(sf::RenderWindow& window) = 0;
