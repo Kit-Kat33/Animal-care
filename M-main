@@ -34,15 +34,20 @@ int main() {
 
     int currentBoredomBar = 3;
     int oldBoredomBar = 3;
+
+    int currentHungerBar = 3;
+    int oldHungerBar = 3;
+
+
     bool ExitScreen = true;
     bool FPSchecker = true;//Easy fix to force only 1 go into a statement 
 
-    std::string favoritetoy;                                                        SKIBIDISKBIIDSDIAJWIODUHAWIUYDGWAIUDHAWD
+    std::string favoritetoy;
     std::string favoritefood;
     std::stringstream boredombarfile;
+    std::stringstream hungerbarfile;
     std::stringstream favoriteToyPutter;
     std::stringstream favoriteFoodPutter;
-
     ///////////////////////////////////////////////////////////////////////////////////////
     //Initializing all the buttons,draggable objects, animal and storage house stuff here//
     ///////////////////////////////////////////////////////////////////////////////////////
@@ -52,7 +57,8 @@ int main() {
 
     Button helpBut(1750, 50, "Buttons/helpButton.png", "Buttons/helpButton.png", false);
 
-    
+   
+
     Button helpBoxExitButton(1480, 430, "Buttons/helpBoxExitButton.png", "Buttons/helpBoxExitButtonHover.png", false);
 
     Button storageRoomArrow(1700, 450, "Buttons/arrow.png", "Buttons/arrowHover.png", false);
@@ -63,21 +69,38 @@ int main() {
 
     Button noExitButton(1000, 475, "Buttons/noButton.jpg", "Buttons/noButtonHover.jpg", false);
 
-    Button art_kit(0, 0, "animal/art_kit.png", "animal/art_kit.png", true);
+    Button art_kit(80, 60, "animal/art_kit.png", "animal/art_kit.png", false);
 
-    Button bamboo(0, 0, "animal/bamboo.png", "animal/bamboo.png", true);
+    Button bamboo(80, 500, "animal/bamboo.png", "animal/bamboo.png", false);
     
-    Button banana(0, 0, "animal/banana.png", "animal/banana.png", true);
+    Button banana(370, 520, "animal/banana.png", "animal/banana.png", false);
     
-    Button meat(0, 0, "animal/meat.png", "animal/meat.png", true);
+    Button meat(560, 500, "animal/meat.png", "animal/meat.png", false);
 
-    Button pear(0, 0, "animal/pear.png", "animal/pear.png", true);
+    Button pear(850, 500, "animal/pear.png", "animal/pear.png", false);
     
-    Button piano(0, 0, "animal/piano.png", "animal/piano.png", true);
+    Button piano(330, 80, "animal/piano.png", "animal/piano.png", false);
     
-    Button plushie(0, 0, "animal/plushie.png", "animal/plushie.png", true);
+    Button plushie(620, 60, "animal/plushie.png", "animal/plushie.png", false);
     
-    Button tennis_ball(0, 0, "animal/tennis_ball.png", "animal/tennis_ball.png", true);
+    Button tennis_ball(860, 100, "animal/tennis_ball.png", "animal/tennis_ball.png", false);
+
+
+
+
+    ///////////////////////
+    //Vector of the items//
+    ///////////////////////
+    std::vector<Button> items;
+
+    items.push_back(art_kit);
+    items.push_back(bamboo);
+    items.push_back(banana);
+    items.push_back(meat);
+    items.push_back(pear);
+    items.push_back(piano);
+    items.push_back(plushie);
+    items.push_back(tennis_ball);
 
     ///////////////////////////////////////////////////////////////////////////////
     //Initializing all textures and big sprites here:: Backgrounds and Menus here//
@@ -115,8 +138,21 @@ int main() {
     if (!boredombarTex.loadFromFile("Buttons/Boredombar3.png"))
         return EXIT_FAILURE;
     sf::Sprite boredombarSpr(boredombarTex);
-    boredombarSpr.setPosition(1100, 100);
-boredombarSpr.setTexture(boredombarTex);
+    boredombarSpr.setPosition(1100, 50);
+
+    sf::Texture hungerbarTex;
+    if (!hungerbarTex.loadFromFile("Buttons/Hungerbar3.png"))
+        return EXIT_FAILURE;
+    sf::Sprite hungerbarSpr(hungerbarTex);
+   hungerbarSpr.setPosition(1100, 300);
+
+   sf::Texture BasketTex;
+   if (!BasketTex.loadFromFile("Buttons/Basket.png"))
+       return EXIT_FAILURE;
+   sf::Sprite BasketSpr(BasketTex);
+   BasketSpr.setPosition(1350, 700);
+
+
     //////////////////////////////////
     //Using fonts for the game title//
     //////////////////////////////////
@@ -185,6 +221,7 @@ boredombarSpr.setTexture(boredombarTex);
 
 
     sf::Clock clock;
+    sf::Clock clock2;
 
     sf::Text timeText;
     timeText.setFont(tsuchimo);
@@ -245,28 +282,30 @@ boredombarSpr.setTexture(boredombarTex);
 
                    
 
-                    if (currentScreen == GAME_START || oldScreen == GAME_START) { ALL OF THISHAWKER TUAHHWHAUDHAWIUDGHAIWUGDA
+                    if (currentScreen == GAME_START || oldScreen == GAME_START) {
 
-
+                        if(currentBoredomBar==3||currentBoredomBar==4|| currentHungerBar == 3 || currentHungerBar == 4)
                         animalQueue.front()->Animal_Default(window);
 
+                        else if (currentBoredomBar <= 2||currentHungerBar<=2) 
+                            animalQueue.front()->Animal_Sad(window);
                         
-                        sf::Time elapsedTime = clock.getElapsedTime();
-                        float seconds = elapsedTime.asSeconds();
+                        else if(currentBoredomBar>=5&&currentHungerBar>=5)
+                            animalQueue.front()->Animal_Happy(window);
 
-                        // Update the text
-                        timeText.setString(std::to_string(seconds));
-                        window.draw(timeText);
+                      
 
                         window.draw(boredombarSpr);
 
-                        
+                        window.draw(hungerbarSpr);
 
+                        window.draw(BasketSpr);
                        
 
-                        currentBoredomBar = animalQueue.front()->BoredomBar(clock,favoritetoy);
-                        
-                        if (oldBoredomBar != animalQueue.front()->BoredomBar(clock, favoritetoy)) {
+                        currentBoredomBar = animalQueue.front()->BoredomBar(clock, favoriteToyPutter.str());
+                      
+
+                        if (oldBoredomBar != animalQueue.front()->BoredomBar(clock, favoriteToyPutter.str())) {
                            
                             if (currentBoredomBar>=0||currentBoredomBar<=7)
                             {
@@ -280,13 +319,36 @@ boredombarSpr.setTexture(boredombarTex);
                                 boredombarfile.str("");
                                 boredombarfile.clear();
                             }
+                                                        
                            
+                            
                             
 
                             
                             
                         }
-                        
+                        currentHungerBar = animalQueue.front()->HungerBar(clock2, favoriteFoodPutter.str());
+                        if (oldHungerBar != animalQueue.front()->HungerBar(clock2, favoriteFoodPutter.str())) {
+
+                            if (currentHungerBar >= 0 || currentHungerBar <= 7)
+                            {
+                                hungerbarfile << "Buttons/Hungerbar";
+                                hungerbarfile << currentHungerBar;
+                                hungerbarfile << ".png";
+
+                                oldHungerBar = currentHungerBar;
+                                hungerbarTex.loadFromFile(hungerbarfile.str());
+                                hungerbarSpr.setTexture(hungerbarTex);
+                                hungerbarfile.str("");
+                                hungerbarfile.clear();
+                            }
+
+
+
+
+
+                        }
+
                         helpBut.render(window);
                         helpBut.update(window);
 
@@ -328,7 +390,7 @@ boredombarSpr.setTexture(boredombarTex);
 
                     if (currentScreen == STORAGE_ROOM||oldScreen==STORAGE_ROOM) {
                         window.draw(StorageRoomStr);
-                        
+                        window.draw(BasketSpr);
                         backButton.render(window);
                         backButton.update(window);
 
@@ -355,6 +417,10 @@ boredombarSpr.setTexture(boredombarTex);
 
                         tennis_ball.render(window);
                         tennis_ball.update(window);
+                        
+                        
+
+                        
                     }
 
                     if (currentScreen == EXIT_SCREEN) {//Displays the Exit menu and the options
@@ -389,6 +455,7 @@ boredombarSpr.setTexture(boredombarTex);
                      currentScreen = GAME_START;//actual game screens with animals
                      oldScreen = SPLASH_SCREEN;
                      clock.restart();
+                     clock2.restart();
                  }
 
 
