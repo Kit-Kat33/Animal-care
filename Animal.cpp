@@ -5,18 +5,18 @@
 
 using namespace std;
 
-Animal::Animal(const std::string& Name, const std::string& foodName, const std::string& toyName, int Hunger,int Boredom) {
+Animal::Animal(const std::string& Name, const std::string& foodName, const std::string& toyName, int Hunger, int Boredom) {
 
 	this->_Name = Name;
 	this->_foodName = foodName;
 	this->_toyName = toyName;
-	this->_Hunger = Hunger;
-	this->_Boredom = Boredom;
+	this->_Hunger = 3;
+	this->_Boredom = 3;
 
 }
 
 
-string Animal::getAnimal_Name() const{
+string Animal::getAnimal_Name() const {
 
 	return _Name;
 
@@ -47,8 +47,8 @@ void Animal::Background_Draw(sf::RenderWindow& window) {
 }
 
 void Animal::setAnimal_File(const string& filename) {
-
-	this->_imageAnimal.loadFromFile(filename);
+	_animalfile = filename;
+	this->_imageAnimal.loadFromFile(_animalfile);
 }
 
 void Animal::Animal_Draw(sf::RenderWindow& window) {
@@ -66,7 +66,7 @@ void Animal::Animal_Draw(sf::RenderWindow& window) {
 
 int Animal::HungerBar(sf::Clock& clock, std::string favoritefood) {
 
-	if (clock.getElapsedTime() >= sf::seconds(12) && this->_Hunger < 7 && this->_Hunger>0) {
+	if (clock.getElapsedTime() >= sf::seconds(5) && this->_Hunger < 7 && this->_Hunger>0) {
 		this->_Hunger--;
 		clock.restart();
 	}
